@@ -45,10 +45,27 @@ function doRegister() {
   };
   users.push(newUser);
   storageSet(STORAGE_KEYS.USERS, users);
-  storageSet(STORAGE_KEYS.CURRENT_USER, newUser);
 
-  if (msg) { msg.textContent = '✅ Tạo tài khoản thành công! Đang chuyển…'; msg.className = 'msg ok'; }
-  setTimeout(() => { window.history.back(); }, 800);
+  if (msg) { msg.textContent = '✅ Tạo tài khoản thành công! Vui lòng đăng nhập.'; msg.className = 'msg ok'; }
+  setTimeout(() => { 
+    if (typeof switchTab === 'function') {
+      switchTab('login');
+      document.getElementById('r-first').value = '';
+      document.getElementById('r-last').value = '';
+      document.getElementById('r-phone').value = '';
+      document.getElementById('r-email').value = '';
+      document.getElementById('r-pass').value = '';
+      document.getElementById('r-confirm').value = '';
+      msg.textContent = '';
+      msg.className = 'msg';
+      // Fill the phone to login user input for convenience
+      if(document.getElementById('l-user')) {
+        document.getElementById('l-user').value = phone;
+      }
+    } else {
+      window.history.back();
+    }
+  }, 1200);
 }
 
 window.doRegister = doRegister;
